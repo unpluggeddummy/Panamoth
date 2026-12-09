@@ -129,8 +129,7 @@ h2.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(
 .say.a::after{left:34px}.say.b::after{right:34px}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1fr);align-items:end;gap:8px}
 .stage figure{margin:0;display:grid;justify-items:center}
-.stage img{width:88%;max-width:200px;height:auto;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}
-.stage img[data-slot=sd-b]{width:94%;max-width:214px}
+.stage img{height:clamp(200px,21vw,290px);width:auto;max-width:none;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}
 .arrows{display:grid;gap:20px;align-self:center}
 .arr{position:relative;background:#1a1f33;padding:10px 12px;font-size:13px;line-height:1.45;margin:0}
 .arr small{display:block;font:500 10.5px inherit;color:var(--cs);letter-spacing:.06em}
@@ -144,7 +143,7 @@ h2.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(
 .brief ul{margin:4px 0 0;padding-left:18px}
 .brief a{color:var(--cs)}
 @media (max-width:980px){.sheet{grid-template-columns:1fr}.mid{order:-1}}
-@media (max-width:520px){.says{grid-template-columns:1fr}.stage{grid-template-columns:1fr 1fr}.arrows{grid-column:1/-1;order:3}.stage img{width:80%}.stage img[data-slot=sd-b]{width:86%}}
+@media (max-width:520px){.says{grid-template-columns:1fr}.stage{grid-template-columns:1fr 1fr}.arrows{grid-column:1/-1;order:3}.stage img{height:190px}}
 </style>
 <section class="band" id="sheet"><div class="wrap">
   <p class="eb">Pair sheet</p><h2 class="sec">페어 시트</h2>

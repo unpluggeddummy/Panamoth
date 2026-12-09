@@ -24,7 +24,7 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px) 0 0/28px 28px,var(--bg);color:var(--ink);font:16px/1.65 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;overflow-x:clip}
 img{display:block;max-width:100%}
 body{word-break:keep-all;overflow-wrap:break-word}
-.say,.arr,.wh,.lead,.hq,.strip em,.duo h3,.wt h3,.cc h4{text-wrap:balance}
+.say,.arr,.whn,.whs,.lead,.hq,.strip em,.duo h3,.wt h3,.cc h4{text-wrap:balance}
 .nw{white-space:nowrap}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
 .band{padding:clamp(44px,6vw,88px) 0 0}
@@ -106,9 +106,11 @@ h2.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(
 
 <style>
 .sheet{background:var(--panel);border:1px solid var(--line);border-radius:0;padding:clamp(26px,3.6vw,48px) clamp(16px,3vw,44px) 34px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.85fr) minmax(0,1fr);gap:clamp(18px,2.2vw,32px)}
-.wh{display:flex;align-items:center;gap:12px;font-size:20px;line-height:1.2;margin:0 0 14px}
-.wh small{display:block;font-size:12px;font-weight:500;color:var(--sub);margin-top:3px}
-.tag{display:grid;place-items:center;width:40px;height:40px;background:var(--panel2);border:1px solid var(--line);font-size:22px;font-weight:800;color:var(--cs);flex:none}
+.wh{display:flex;align-items:flex-start;gap:12px;margin:0 0 14px}
+.wh>div{min-width:0}
+.whn{margin:2px 0 4px;font-size:clamp(24px,2.4vw,30px);font-weight:800;line-height:1.15}
+.whs{margin:0;font-size:12.5px;line-height:1.55;color:var(--sub)}
+.tag{display:grid;place-items:center;width:44px;height:44px;margin-top:2px;background:var(--panel2);border:1px solid var(--line);font-size:22px;font-weight:800;color:var(--cs);flex:none}
 .photo{margin:0 0 14px;border:1px solid var(--line);overflow:hidden;aspect-ratio:3/4;background:var(--panel2)}
 .photo img{width:100%;height:100%;object-fit:cover;object-position:top;cursor:zoom-in}
 .photo.dual{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:100%;gap:6px;border:0;background:none}
@@ -164,7 +166,7 @@ h2.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(
   <main class="sheet">
 <section class="who">
   <figure class="photo" data-slotbox><img src="img/ilya-bust.webp" alt="일리야 참고 그림" class="zoomable" data-cap="일리야" data-slot="photo-a"></figure>
-  <h3 class="wh"><span class="tag">A</span><span>일리야<small>일리야 세르게예비치 보로노프 · 「등불」 파나르</small></span></h3>
+  <div class="wh"><span class="tag" aria-hidden="true">A</span><div><p class="eb">Subject A</p><h3 class="whn">일리야</h3><p class="whs">일리야 세르게예비치 보로노프<br>「등불」 파나르<br>* 위 참고 이미지만 AI로 생성했습니다.</p></div></div>
   <div class="chips"><span class="chip" data-chip="a-hair" style="--c:#16171b"><i></i>HAIR<code>#16171B</code></span><span class="chip" data-chip="a-eye" style="--c:#8a9caa"><i></i>EYE<code>#8A9CAA</code></span><span class="chip" data-chip="a-etc" style="--c:#3d5fd9"><i></i>ETC<code>#3D5FD9</code></span></div>
   <dl class="info"><div><dt>성별</dt><dd>남성</dd></div><div><dt>직업</dt><dd>저격수 · 재건의 손</dd></div><div><dt>나이</dt><dd>미상 · 외견 30세 전후</dd></div><div><dt>동물</dt><dd>까마귀 (보로노프)</dd></div><div><dt>체형</dt><dd>약 190cm · 마른 슬렌더</dd></div></dl>
   <p class="kw"><span class="nw">#무표정</span> <span class="nw">#건조한 존댓말</span> <span class="nw">#움직이지 않는 사람</span></p>
@@ -194,7 +196,7 @@ h2.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(
   </section>
 <section class="who">
   <div class="photo dual"><figure data-slotbox><img src="img/ms-portrait.webp" alt="미스 스트레인저 · 재건 시절 · 그레이스" class="zoomable" data-cap="미스 스트레인저 · 재건 시절 · 그레이스" data-slot="photo-b-grace"><figcaption>재건 시절 · 그레이스</figcaption></figure><figure data-slotbox><img src="img/ms-portrait2.webp" alt="미스 스트레인저 · 재단 시절" class="zoomable" data-cap="미스 스트레인저 · 재단 시절" data-slot="photo-b"><figcaption>재단 시절</figcaption></figure></div>
-  <h3 class="wh"><span class="tag">B</span><span>미스 스트레인저<small>Ms. Stranger · 「모스」</small></span></h3>
+  <div class="wh"><span class="tag" aria-hidden="true">B</span><div><p class="eb">Subject B</p><h3 class="whn">미스 스트레인저</h3><p class="whs">Ms. Stranger · 「모스」</p></div></div>
   <div class="chips"><span class="chip" data-chip="b-hair" style="--c:#a88e76"><i></i>HAIR<code>#A88E76</code></span><span class="chip" data-chip="b-eye" style="--c:#9488c8"><i></i>EYE<code>#9488C8</code></span><span class="chip" data-chip="b-etc" style="--c:#2c3fb0"><i></i>ETC<code>#2C3FB0</code></span></div>
   <dl class="info"><div><dt>성별</dt><dd>여성</dd></div><div><dt>직업</dt><dd>첩보원 · 전 재단 스파이</dd></div><div><dt>나이</dt><dd>미상</dd></div><div><dt>동물</dt><dd>나방</dd></div><div><dt>체형</dt><dd>178cm</dd></div></dl>
   <p class="kw"><span class="nw">#종잡을 수 없는 미소</span> <span class="nw">#의심이 습관</span> <span class="nw">#이름이 없는 사람</span></p>
@@ -501,7 +503,7 @@ footer p{margin:0 0 6px}
   ed.addEventListener('click',()=>{edForm.hidden=!edForm.hidden;if(!edForm.hidden)edTok.focus()});
   edForm.addEventListener('submit',ev=>{ev.preventDefault();const t=edTok.value.trim();try{t?localStorage.setItem('panamoth.github',JSON.stringify({token:t})):localStorage.removeItem('panamoth.github')}catch(e){}edTok.value='';edForm.hidden=true;start()});
   // ── 글 고치기: 원래 글을 기준으로 바꾼 글을 data.json 의 text 에 저장 ──
-  const TX='.wlead,.wt h3,.wt p,.draw h3,.draw li,.hero h1,.lead,.sub,.duo h3,.duo dd,.tags span,.strip b,.strip em,.hq,.wh,.info dd,.kw,.must,.bb li,.xo p,.say,.arr,.brief p,.brief li,.pair aside p,.prose p,.prose .dt,.chap summary span,.chap summary em,.cb p,.cb blockquote,.cb .note,tbody td,.cc h4,.cc li,.cn,.pn li,.small';
+  const TX='.wlead,.wt h3,.wt p,.draw h3,.draw li,.hero h1,.lead,.sub,.duo h3,.duo dd,.tags span,.strip b,.strip em,.hq,.whn,.whs,.info dd,.kw,.must,.bb li,.xo p,.say,.arr,.brief p,.brief li,.pair aside p,.prose p,.prose .dt,.chap summary span,.chap summary em,.cb p,.cb blockquote,.cb .note,tbody td,.cc h4,.cc li,.cn,.pn li,.small';
   const txEls=[...document.querySelectorAll(TX)].filter(el=>!el.closest('.slotctl,footer,nav'));
   const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return 't'+h.toString(36)};
   txEls.forEach(el=>{el.dataset.k=hash(el.innerHTML.trim());el.dataset.o=el.innerHTML});

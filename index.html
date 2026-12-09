@@ -163,6 +163,17 @@ h2.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(
 .brief .no b{color:var(--cs)}
 .brief ul{margin:4px 0 0;padding-left:18px}
 .brief a{color:var(--cs)}
+.fits{border:1px solid var(--line);background:var(--bg)}
+.fits h4{margin:0;padding:9px 16px;background:var(--panel2);font-size:15px;border-bottom:1px solid var(--line)}
+.fits h4::before{content:"✓ ";color:var(--cs)}
+.fitrow{display:flex;gap:6px;padding:10px}
+.fitrow figure{margin:0;min-width:0;position:relative}
+.fitrow img{display:block;width:100%;height:auto;border:1px solid var(--line);cursor:zoom-in}
+.fitrow img.cut{border-color:transparent;background:radial-gradient(ellipse at 50% 45%,#232733,var(--bg) 75%)}
+.fitrow figcaption{margin-top:5px;font-size:11.5px;line-height:1.35;color:var(--sub);text-align:center}
+.fitrow figcaption b{display:block;color:var(--ink);font-weight:700}
+.fits .fnote{margin:0;padding:0 12px 10px;font-size:11.5px;color:var(--faint)}
+@media (max-width:520px){.fitrow{flex-wrap:wrap}.fitrow figure{flex-basis:calc(50% - 3px)!important}}
 @media (max-width:980px){.sheet{grid-template-columns:1fr}.mid{order:-1}}
 @media (max-width:520px){.says{grid-template-columns:1fr}.stage{grid-template-columns:1fr 1fr}.arrows{grid-column:1/-1;order:3}.stage img{height:190px}}
 </style>
@@ -200,6 +211,11 @@ h2.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(
         <ul><li>작전 중 그녀를 숨기거나 지키려고 끌어안는 장면</li><li>위장을 위해 연인처럼 팔짱을 끼거나 기대는 연출</li><li>등을 맞대고 서로 다른 방향을 겨누는 구도</li><li>높은 곳에서 조준경 너머로 그녀를 지켜보는 일리야</li></ul></div>
       <div class="no"><b>이런 구도는 피해 주세요</b>
         <ul><li>다정한 연인 분위기로 껴안거나 기대는 구도 (작전 중 보호나 위장 목적이면 괜찮아요)</li><li>그가 그녀를 구해 주는 왕자님 구도</li><li>환하게 웃는 일리야</li></ul></div>
+    </div>
+    <div class="fits">
+      <h4>의상 참고</h4>
+      <div class="fitrow"><figure style="flex:0.372"><img src="img/fit-ilya-rebuild.webp" alt="일리야 · 재건 의상" class="zoomable cut" data-cap="파나르 · 재건 의상" loading="lazy"><figcaption><b>파나르</b>재건</figcaption></figure><figure style="flex:0.375"><img src="img/fit-ilya-foundation.webp" alt="일리야 · 재단 의상" class="zoomable cut" data-cap="파나르 · 재단 의상" loading="lazy"><figcaption><b>파나르</b>재단</figcaption></figure><figure style="flex:0.439"><img src="img/fit-grace.webp" alt="그레이스 · 재건 시절 의상" class="zoomable" data-cap="그레이스 · 재건 시절" loading="lazy"><figcaption><b>그레이스</b>재건 시절</figcaption></figure><figure style="flex:1.213"><img src="img/fit-ms-now.webp" alt="미스 스트레인저 · 현재 의상" class="zoomable" data-cap="미스 스트레인저 · 현재" loading="lazy"><figcaption><b>미스 스트레인저</b>현재</figcaption></figure></div>
+      <p class="fnote">누르면 크게 볼 수 있어요. 일리야 그림은 AI로 생성한 참고 이미지입니다.</p>
     </div>
   </section>
 <section class="who">

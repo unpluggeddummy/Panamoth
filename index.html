@@ -171,7 +171,7 @@ h2.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(
 .fitrow img{display:block;width:100%;height:auto;border:1px solid var(--line);cursor:zoom-in}
 .fitrow img.cut{border-color:transparent;background:radial-gradient(ellipse at 50% 45%,#232733,var(--bg) 75%)}
 .fitrow figcaption{margin-top:5px;font-size:11.5px;line-height:1.35;color:var(--sub);text-align:center}
-.fitrow figcaption b{display:block;color:var(--ink);font-weight:700}
+.fitrow figcaption strong{display:block;color:var(--ink);font-weight:700}
 .fits .fnote{margin:0;padding:0 12px 10px;font-size:11.5px;color:var(--faint)}
 @media (max-width:520px){.fitrow{flex-wrap:wrap}.fitrow figure{flex-basis:calc(50% - 3px)!important}}
 @media (max-width:980px){.sheet{grid-template-columns:1fr}.mid{order:-1}}
@@ -214,7 +214,7 @@ h2.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(
     </div>
     <div class="fits">
       <h4>의상 참고</h4>
-      <div class="fitrow"><figure style="flex:0.372"><img src="img/fit-ilya-rebuild.webp" alt="일리야 · 재건 의상" class="zoomable cut" data-cap="파나르 · 재건 의상" loading="lazy"><figcaption><b>파나르</b>재건</figcaption></figure><figure style="flex:0.375"><img src="img/fit-ilya-foundation.webp" alt="일리야 · 재단 의상" class="zoomable cut" data-cap="파나르 · 재단 의상" loading="lazy"><figcaption><b>파나르</b>재단</figcaption></figure><figure style="flex:0.439"><img src="img/fit-grace.webp" alt="그레이스 · 재건 시절 의상" class="zoomable" data-cap="그레이스 · 재건 시절" loading="lazy"><figcaption><b>그레이스</b>재건 시절</figcaption></figure><figure style="flex:1.213"><img src="img/fit-ms-now.webp" alt="미스 스트레인저 · 현재 의상" class="zoomable" data-cap="미스 스트레인저 · 현재" loading="lazy"><figcaption><b>미스 스트레인저</b>현재</figcaption></figure></div>
+      <div class="fitrow"><figure style="flex:0.372"><img src="img/fit-ilya-rebuild.webp" alt="일리야 · 재건 의상" class="zoomable cut" data-cap="파나르 · 재건 의상" loading="lazy"><figcaption><strong>파나르</strong>재건</figcaption></figure><figure style="flex:0.375"><img src="img/fit-ilya-foundation.webp" alt="일리야 · 재단 의상" class="zoomable cut" data-cap="파나르 · 재단 의상" loading="lazy"><figcaption><strong>파나르</strong>재단</figcaption></figure><figure style="flex:0.561"><img src="img/fit-grace.webp" alt="미스 그레이스 · 재건 시절" class="zoomable cut" data-cap="미스 그레이스 · 재건 시절" loading="lazy"><figcaption><strong>미스 그레이스</strong>재건 시절</figcaption></figure><figure style="flex:1.213"><img src="img/fit-ms-now.webp" alt="미스 스트레인저 · 현재 의상" class="zoomable" data-cap="미스 스트레인저 · 현재" loading="lazy"><figcaption><strong>미스 스트레인저</strong>현재</figcaption></figure></div>
       <p class="fnote">누르면 크게 볼 수 있어요. 일리야 그림은 AI로 생성한 참고 이미지입니다.</p>
     </div>
   </section>
@@ -527,7 +527,7 @@ footer p{margin:0 0 6px}
   ed.addEventListener('click',()=>{edForm.hidden=!edForm.hidden;if(!edForm.hidden)edTok.focus()});
   edForm.addEventListener('submit',ev=>{ev.preventDefault();const t=edTok.value.trim();try{t?localStorage.setItem('panamoth.github',JSON.stringify({token:t})):localStorage.removeItem('panamoth.github')}catch(e){}edTok.value='';edForm.hidden=true;start()});
   // ── 글 고치기: 원래 글을 기준으로 바꾼 글을 data.json 의 text 에 저장 ──
-  const TX='.wlead,.wt h3,.wt p:not(.wp),.wt .wpt,.draw h3,.draw li,.hero h1,.lead,.sub,.duo h3,.duo dd,.tags span,.strip b,.strip em,.hq,.whn,.whs,.info dd,.kw,.must,.bb li,.xo p,.say,.arr,.brief p,.brief li,.pair aside p,.prose p,.prose .dt,.chap summary span,.chap summary em,.cb p,.cb blockquote,.cb .note,tbody td,.cc h4,.cc li,.cn,.pn li,.small';
+  const TX='.wlead,.wt h3,.wt p:not(.wp),.wt .wpt,.draw h3,.draw li,.hero h1,.lead,.sub,.duo h3,.duo dd,.tags span,.strip b,.strip em,.hq,.whn,.whs,.info dd,.kw,.must,.bb li,.xo p,.say,.arr,.brief p,.brief li,.pair aside p,.prose p,.prose .dt,.chap summary span,.chap summary em,.cb p,.cb blockquote,.cb .note,tbody td,.cc h4,.cc li,.cn,.pn li,.small,.fits h4,.fitrow figcaption,.fits .fnote';
   const txEls=[...document.querySelectorAll(TX)].filter(el=>!el.closest('.slotctl,footer,nav'));
   const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return 't'+h.toString(36)};
   txEls.forEach(el=>{el.dataset.k=hash(el.innerHTML.trim());el.dataset.o=el.innerHTML});

@@ -23,6 +23,9 @@
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px) 0 0/28px 28px,var(--bg);color:var(--ink);font:16px/1.65 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;overflow-x:clip}
 img{display:block;max-width:100%}
+body{word-break:keep-all;overflow-wrap:break-word}
+.say,.arr,.wh,.lead,.hq,.strip em,.duo h3,.wt h3,.cc h4{text-wrap:balance}
+.nw{white-space:nowrap}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
 .band{padding:clamp(44px,6vw,88px) 0 0}
 .eb{margin:0;font:500 11px/1.4 inherit;letter-spacing:.22em;text-transform:uppercase;color:var(--cs)}
@@ -117,6 +120,8 @@ h2.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(
 .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
 .chip{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--panel2);border:1px solid var(--line);padding:9px 6px;font-size:12.5px;font-weight:600;letter-spacing:.06em;color:var(--sub)}
 .chip i{width:16px;height:16px;border-radius:50%;background:var(--c);border:1px solid #444;flex:none}
+.chip{flex-wrap:wrap;row-gap:2px}.chip code{flex-basis:100%;text-align:center;font:500 11px ui-monospace,Menlo,monospace;color:var(--faint);letter-spacing:0}
+.txedit .chip{cursor:pointer;outline:1px dashed rgba(142,163,255,.45);outline-offset:2px}
 .info{display:grid;gap:7px;margin:16px 0 8px}
 .info div{display:flex;gap:8px;align-items:baseline}
 .info dt{background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 8px;font-size:12.5px;font-weight:700;color:var(--sub);flex:none}
@@ -162,9 +167,9 @@ h2.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(
 <section class="who">
   <figure class="photo" data-slotbox><img src="img/ilya-bust.webp" alt="일리야 참고 그림" class="zoomable" data-cap="일리야" data-slot="photo-a"></figure>
   <h3 class="wh"><span class="tag">A</span><span>일리야<small>일리야 세르게예비치 보로노프 · 「등불」 파나르</small></span></h3>
-  <div class="chips"><span class="chip" style="--c:#16171b"><i></i>HAIR</span><span class="chip" style="--c:#8a9caa"><i></i>EYE</span><span class="chip" style="--c:#3d5fd9"><i></i>ETC</span></div>
+  <div class="chips"><span class="chip" data-chip="a-hair" style="--c:#16171b"><i></i>HAIR<code>#16171B</code></span><span class="chip" data-chip="a-eye" style="--c:#8a9caa"><i></i>EYE<code>#8A9CAA</code></span><span class="chip" data-chip="a-etc" style="--c:#3d5fd9"><i></i>ETC<code>#3D5FD9</code></span></div>
   <dl class="info"><div><dt>성별</dt><dd>남성</dd></div><div><dt>직업</dt><dd>저격수 · 재건의 손</dd></div><div><dt>나이</dt><dd>미상 · 외견 30세 전후</dd></div><div><dt>동물</dt><dd>까마귀 (보로노프)</dd></div><div><dt>체형</dt><dd>약 190cm · 마른 슬렌더</dd></div></dl>
-  <p class="kw">#무표정 #건조한 존댓말 #움직이지 않는 사람</p>
+  <p class="kw"><span class="nw">#무표정</span> <span class="nw">#건조한 존댓말</span> <span class="nw">#움직이지 않는 사람</span></p>
   <div class="box"><h4>외관 참고</h4><div class="bb"><p class="must"><b>필수</b>오른쪽 눈썹을 가로지르는 흉터 (조준경에 찢긴 자국)</p><ul><li>검은 머리, 앞머리가 눈썹께까지 내려옴</li><li>청회색 눈, 힘을 뺀 무심한 눈매</li><li>검은 정장·조끼·넥타이 위에 망토 달린 롱코트</li><li>검은 가죽 장갑은 늘 끼고 있음</li><li>볼트액션 저격총. 재건 가면은 들거나 걸어 둔 정도</li></ul></div></div>
   <div class="box"><h4>캐해 참고</h4><div class="bb xo"><p class="x">그녀만 바라보며 곁에 붙어 있는 집착남</p><span aria-hidden="true">↓</span><p class="o">곁에 남으려 하지 않는다. 놓아주는 쪽을 고르는 사람</p></div></div>
 </section>
@@ -184,7 +189,7 @@ h2.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(
     <div class="brief">
       <h4>페어 요약</h4>
       <p>재단의 첩보원과, 그녀를 감시하던 저격수. 둘은 서로를 처리하라는 명령서를 품에 넣은 채 서로에게 등을 맡긴다. 그녀는 기억을 덮어써 그를 잊고, 그는 그녀가 거쳐 간 이름을 전부 기억한다.</p>
-      <p>색감은 검정과 회색, 그리고 그녀의 코발트블루 하나. 가까이 붙기보다 거리를 둔 투샷이 이 둘답다. 자세한 이야기는 <a href="#world">세계관</a><a href="#pair">페어 서사</a>에.</p>
+      <p>색감은 검정과 회색, 그리고 그녀의 코발트블루 하나. 가까이 붙기보다 거리를 둔 투샷이 이 둘답다. 자세한 이야기는 <a href="#pair">페어 서사</a>에.</p>
       <div class="no"><b>이런 구도는 피해 주세요</b>
         <ul><li>껴안거나 기대는 연인 구도</li><li>그가 그녀를 구해 주는 왕자님 구도</li><li>환하게 웃는 일리야</li></ul></div>
     </div>
@@ -192,9 +197,9 @@ h2.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(
 <section class="who">
   <div class="photo dual"><figure data-slotbox><img src="img/ms-portrait.webp" alt="미스 스트레인저 · 재건 시절 · 그레이스" class="zoomable" data-cap="미스 스트레인저 · 재건 시절 · 그레이스" data-slot="photo-b-grace"><figcaption>재건 시절 · 그레이스</figcaption></figure><figure data-slotbox><img src="img/ms-portrait2.webp" alt="미스 스트레인저 · 재단 시절" class="zoomable" data-cap="미스 스트레인저 · 재단 시절" data-slot="photo-b"><figcaption>재단 시절</figcaption></figure></div>
   <h3 class="wh"><span class="tag">B</span><span>미스 스트레인저<small>Ms. Stranger · 「모스」</small></span></h3>
-  <div class="chips"><span class="chip" style="--c:#a88e76"><i></i>HAIR</span><span class="chip" style="--c:#9488c8"><i></i>EYE</span><span class="chip" style="--c:#2c3fb0"><i></i>ETC</span></div>
+  <div class="chips"><span class="chip" data-chip="b-hair" style="--c:#a88e76"><i></i>HAIR<code>#A88E76</code></span><span class="chip" data-chip="b-eye" style="--c:#9488c8"><i></i>EYE<code>#9488C8</code></span><span class="chip" data-chip="b-etc" style="--c:#2c3fb0"><i></i>ETC<code>#2C3FB0</code></span></div>
   <dl class="info"><div><dt>성별</dt><dd>여성</dd></div><div><dt>직업</dt><dd>첩보원 · 전 재단 스파이</dd></div><div><dt>나이</dt><dd>미상</dd></div><div><dt>동물</dt><dd>나방</dd></div><div><dt>체형</dt><dd>178cm</dd></div></dl>
-  <p class="kw">#종잡을 수 없는 미소 #의심이 습관 #이름이 없는 사람</p>
+  <p class="kw"><span class="nw">#종잡을 수 없는 미소</span> <span class="nw">#의심이 습관</span> <span class="nw">#이름이 없는 사람</span></p>
   <div class="box"><h4>외관 참고</h4><div class="bb"><p class="must"><b>필수</b>나방 모양 소품 (장신구나 무늬 하나는 꼭)</p><ul><li>밝은 갈색 긴 웨이브 머리</li><li>보랏빛이 도는 눈</li><li>흰 프릴 달린 짙은 남색 보닛과 코발트 리본</li><li>어깨가 드러난 남색 드레스, 흰 시스루 소매</li><li>접는 부채</li></ul></div></div>
   <div class="box"><h4>캐해 참고</h4><div class="bb xo"><p class="x">그에게 구원받는 히로인</p><span aria-hidden="true">↓</span><p class="o">그를 의심하고 시험한다. 끌림까지 의심하다가 결국 스스로 고르는 사람</p></div></div>
 </section>
@@ -369,6 +374,15 @@ td:nth-child(2){color:var(--sub)}
 .txbar .pri{background:var(--co);border-color:var(--co);color:#fff;font-weight:700}
 .txedit [contenteditable]{outline:1px dashed rgba(142,163,255,.45);outline-offset:3px;cursor:text}
 .txedit [contenteditable]:focus{outline:1.5px solid var(--cs);background:rgba(61,95,217,.08)}
+.fsbar{position:fixed;right:16px;bottom:72px;z-index:8;display:flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);padding:6px 8px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.fsbar[hidden],.cpick[hidden]{display:none}
+.fsbar span{font-size:13px;color:var(--sub);min-width:46px;text-align:center}
+.fsbar button,.cpick button{font:inherit;font-size:14px;min-width:40px;min-height:40px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.cpick{position:fixed;z-index:9;background:var(--panel2);border:1px solid var(--line);padding:12px;display:grid;gap:8px;width:230px;box-shadow:0 12px 30px rgba(0,0,0,.6)}
+.cpick .row{display:flex;gap:6px;align-items:center}
+.cpick input[type=color]{width:44px;height:40px;border:1px solid var(--line);background:none;padding:0}
+.cpick input[type=text]{flex:1;font:16px ui-monospace,Menlo,monospace;min-height:40px;background:var(--bg);border:1px solid var(--line);color:var(--ink);padding:0 8px;width:100%}
+.cpick .pri{background:var(--co);border-color:var(--co);color:#fff;font-weight:700}
 .toast{position:fixed;left:50%;bottom:22px;translate:-50% 0;z-index:9;margin:0;background:var(--panel2);border:1px solid var(--line);padding:10px 16px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
 footer{margin-top:72px;border-top:1px solid var(--line);padding:28px max(4vw,16px) 44px;text-align:center;color:var(--faint);font-size:13px;line-height:1.9}
@@ -377,6 +391,8 @@ footer p{margin:0 0 6px}
 </style>
 
 <div class="txbar" id="txBar" hidden><button type="button" class="t" id="txBtn">글 고치기</button><button type="button" class="t pri" id="txSave" hidden>저장 (0)</button><button type="button" class="t" id="txCancel" hidden>취소</button></div>
+<div class="fsbar" id="fsBar" hidden><span>글씨</span><button type="button" id="fsDown" aria-label="글씨 작게">−</button><span id="fsVal">100%</span><button type="button" id="fsUp" aria-label="글씨 크게">+</button><button type="button" id="fsReset">원래</button></div>
+<div class="cpick" id="cpick" hidden role="dialog" aria-label="색 고르기"><div class="row"><input type="color" id="cpColor" aria-label="색"><input type="text" id="cpHex" maxlength="7" aria-label="색 코드"></div><div class="row"><button type="button" id="cpDrop" style="flex:1">스포이드</button><button type="button" id="cpReset">원래</button></div><div class="row"><button type="button" id="cpClose" style="flex:1">닫기</button><button type="button" class="pri" id="cpOk" style="flex:1">적용</button></div></div>
 <p class="toast" id="toast" role="status"></p>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="크게 보기"><img alt=""><p></p></div>
 
@@ -491,25 +507,54 @@ footer p{margin:0 0 6px}
   const clean=html=>{const d=document.createElement('div');d.innerHTML=html;
     const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===1){walk(c);const t=c.tagName;if(t==='BR'||(t==='B'&&c.classList.contains('st'))||t==='SMALL'||t==='STRONG'||t==='EM'){[...c.attributes].forEach(a=>{if(!(t==='B'&&a.name==='class'))c.removeAttribute(a.name)})}else if(t==='DIV'||t==='P'){c.replaceWith(...c.childNodes,document.createElement('br'))}else c.replaceWith(...c.childNodes)}else if(c.nodeType!==3)c.remove()})};
     walk(d);return d.innerHTML.replace(/(<br>)+$/,'').trim()};
-  function renderTexts(){const t=data.text||{};txEls.forEach(el=>{const v=t[el.dataset.k];el.innerHTML=v!=null?clean(v):el.dataset.o})}
+  txEls.forEach(el=>{el.dataset.fs=parseFloat(getComputedStyle(el).fontSize)||16});
+  function renderTexts(){const t=data.text||{},z=data.size||{};txEls.forEach(el=>{const v=t[el.dataset.k];el.innerHTML=v!=null?clean(v):el.dataset.o;const s=z[el.dataset.k];el.style.fontSize=s?(el.dataset.fs*s).toFixed(1)+'px':''})}
+  // 색 칩
+  const chips=[...document.querySelectorAll('.chip[data-chip]')];
+  chips.forEach(c=>{c.dataset.orig=c.style.getPropertyValue('--c').trim()});
+  function renderChips(){const m=data.colors||{};chips.forEach(c=>{const v=/^#[0-9a-f]{6}$/i.test(m[c.dataset.chip]||'')?m[c.dataset.chip]:c.dataset.orig;c.style.setProperty('--c',v);const code=c.querySelector('code');if(code)code.textContent=v.toUpperCase()})}
   const txBar=document.getElementById('txBar'),txBtn=document.getElementById('txBtn'),txSave=document.getElementById('txSave'),txCancel=document.getElementById('txCancel');
-  const dirty=new Map();
-  const setMode=on=>{document.body.classList.toggle('txedit',on);txEls.forEach(el=>{if(on)el.setAttribute('contenteditable','true');else el.removeAttribute('contenteditable')});txBtn.hidden=on;txSave.hidden=!on;txCancel.hidden=!on;txSave.textContent='저장 ('+dirty.size+')'};
-  txEls.forEach(el=>{el.addEventListener('input',()=>{dirty.set(el.dataset.k,el);txSave.textContent='저장 ('+dirty.size+')'});
+  const dirty=new Map(),dSize=new Map(),dColor=new Map();let cur=null;
+  const nDirty=()=>dirty.size+dSize.size+dColor.size;
+  const setMode=on=>{document.body.classList.toggle('txedit',on);txEls.forEach(el=>{if(on)el.setAttribute('contenteditable','true');else el.removeAttribute('contenteditable')});txBtn.hidden=on;txSave.hidden=!on;txCancel.hidden=!on;fsBar.hidden=!on;if(!on)cp.hidden=true;txSave.textContent='저장 ('+nDirty()+')'};
+  txEls.forEach(el=>{el.addEventListener('focus',()=>{cur=el;showFs()});el.addEventListener('input',()=>{dirty.set(el.dataset.k,el);txSave.textContent='저장 ('+nDirty()+')'});
     el.addEventListener('click',ev=>{if(document.body.classList.contains('txedit')&&el.closest('summary'))ev.preventDefault()});
     el.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.shiftKey&&!el.matches('.prose p,.cb p,.brief p')){ev.preventDefault();el.blur()}})});
   txBtn.addEventListener('click',()=>{document.querySelectorAll('.chap').forEach(c=>c.open=true);setMode(true)});
-  txCancel.addEventListener('click',()=>{dirty.clear();renderTexts();setMode(false)});
+  const fsBar=document.getElementById('fsBar'),fsVal=document.getElementById('fsVal');
+  const curScale=()=>{if(!cur)return 1;const k=cur.dataset.k;return dSize.has(k)?dSize.get(k):((data.size||{})[k]||1)};
+  function showFs(){fsVal.textContent=Math.round(curScale()*100)+'%'}
+  function setScale(s){if(!cur)return;s=Math.min(2.5,Math.max(.6,Math.round(s*100)/100));dSize.set(cur.dataset.k,s);cur.style.fontSize=s===1?'':(cur.dataset.fs*s).toFixed(1)+'px';showFs();txSave.textContent='저장 ('+nDirty()+')';cur.focus()}
+  ['fsDown','fsUp','fsReset'].forEach(id=>document.getElementById(id).addEventListener('mousedown',ev=>ev.preventDefault()));
+  document.getElementById('fsDown').addEventListener('click',()=>setScale(curScale()-.1));
+  document.getElementById('fsUp').addEventListener('click',()=>setScale(curScale()+.1));
+  document.getElementById('fsReset').addEventListener('click',()=>setScale(1));
+  // 색 고르기 (스포이드)
+  const cp=document.getElementById('cpick'),cpColor=document.getElementById('cpColor'),cpHex=document.getElementById('cpHex');let cpChip=null;
+  const curColor=c=>dColor.has(c.dataset.chip)?dColor.get(c.dataset.chip):getComputedStyle(c).getPropertyValue('--c').trim();
+  function openCp(c){cpChip=c;const v=curColor(c);cpColor.value=v;cpHex.value=v.toUpperCase();const r=c.getBoundingClientRect();cp.hidden=false;cp.style.left=Math.max(8,Math.min(innerWidth-246,r.left))+'px';cp.style.top=Math.min(innerHeight-200,r.bottom+8)+'px'}
+  chips.forEach(c=>c.addEventListener('click',()=>{if(document.body.classList.contains('txedit'))openCp(c)}));
+  cpColor.addEventListener('input',()=>{cpHex.value=cpColor.value.toUpperCase()});
+  cpHex.addEventListener('input',()=>{let v=cpHex.value.trim();if(!v.startsWith('#'))v='#'+v;if(/^#[0-9a-f]{6}$/i.test(v))cpColor.value=v});
+  const drop2=document.getElementById('cpDrop');
+  if(!window.EyeDropper){drop2.disabled=true;drop2.textContent='스포이드 (크롬만)'}
+  drop2.addEventListener('click',async()=>{try{const r=await new EyeDropper().open();cpColor.value=r.sRGBHex;cpHex.value=r.sRGBHex.toUpperCase()}catch(e){}});
+  document.getElementById('cpClose').addEventListener('click',()=>{cp.hidden=true});
+  document.getElementById('cpReset').addEventListener('click',()=>{cpColor.value=cpChip.dataset.orig;cpHex.value=cpChip.dataset.orig.toUpperCase()});
+  document.getElementById('cpOk').addEventListener('click',()=>{const v=cpColor.value.toLowerCase();dColor.set(cpChip.dataset.chip,v);cpChip.style.setProperty('--c',v);const code=cpChip.querySelector('code');if(code)code.textContent=v.toUpperCase();cp.hidden=true;txSave.textContent='저장 ('+nDirty()+')'});
+  txCancel.addEventListener('click',()=>{dirty.clear();dSize.clear();dColor.clear();renderTexts();renderChips();setMode(false)});
   txSave.addEventListener('click',async()=>{
-    if(!dirty.size){setMode(false);return}
-    data.text=data.text||{};
+    if(!nDirty()){setMode(false);return}
+    data.text=data.text||{};data.size=data.size||{};data.colors=data.colors||{};
     dirty.forEach((el,k)=>{const v=clean(el.innerHTML);if(v===clean(el.dataset.o))delete data.text[k];else data.text[k]=v});
+    dSize.forEach((s,k)=>{if(s===1)delete data.size[k];else data.size[k]=s});
+    dColor.forEach((v,k)=>{const c=chips.find(x=>x.dataset.chip===k);if(c&&v===c.dataset.orig.toLowerCase())delete data.colors[k];else data.colors[k]=v});
     txSave.textContent='저장 중…';
-    try{await saveData('글 수정');dirty.clear();renderTexts();setMode(false);say('저장했어요. 다른 사람에게 보이기까지 1~2분 걸려요.')}
-    catch(e){txSave.textContent='저장 ('+dirty.size+')';say('저장하지 못했어요. 토큰 권한을 확인해 주세요.')}
+    try{await saveData('글 수정');dirty.clear();dSize.clear();dColor.clear();renderTexts();renderChips();setMode(false);say('저장했어요. 다른 사람에게 보이기까지 1~2분 걸려요.')}
+    catch(e){txSave.textContent='저장 ('+nDirty()+')';say('저장하지 못했어요. 토큰 권한을 확인해 주세요.')}
   });
   async function start(){
-    await loadData();renderTexts();renderSlots();renderUploads();
+    await loadData();renderTexts();renderChips();renderSlots();renderUploads();
     if(editing()){if(drop)drop.classList.add('on');addSlotControls();renderSlots();ed.textContent='편집 연결됨';txBar.hidden=false}
   }
   start();

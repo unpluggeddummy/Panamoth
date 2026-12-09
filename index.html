@@ -103,6 +103,12 @@ h2.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(
 .tag{display:grid;place-items:center;width:40px;height:40px;background:var(--panel2);border:1px solid var(--line);font-size:22px;font-weight:800;color:var(--cs);flex:none}
 .photo{margin:0 0 14px;border:1px solid var(--line);overflow:hidden;aspect-ratio:3/4;background:var(--panel2)}
 .photo img{width:100%;height:100%;object-fit:cover;object-position:top;cursor:zoom-in}
+.photo.dual{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:100%;gap:6px;border:0;background:none}
+.photo.dual figure{margin:0;position:relative;overflow:hidden;border:1px solid var(--line);background:var(--panel2);min-height:0;height:100%}
+.photo.dual figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%}
+.photo.dual figcaption{position:absolute;left:0;right:0;top:0;padding:6px 8px;font-size:11.5px;font-weight:600;color:#fff;background:linear-gradient(rgba(5,6,8,.8),transparent);pointer-events:none}
+.photo.dual .slotctl{left:6px;bottom:6px}
+.photo.dual .slotctl label,.photo.dual .slotctl button{min-height:32px;padding:0 8px;font-size:12px}
 .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
 .chip{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--panel2);border:1px solid var(--line);padding:9px 6px;font-size:12.5px;font-weight:600;letter-spacing:.06em;color:var(--sub)}
 .chip i{width:16px;height:16px;border-radius:50%;background:var(--c);border:1px solid #444;flex:none}
@@ -179,7 +185,7 @@ h2.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(
     </div>
   </section>
 <section class="who">
-  <figure class="photo" data-slotbox><img src="img/ms-portrait.webp" alt="미스 스트레인저 참고 그림" class="zoomable" data-cap="미스 스트레인저" data-slot="photo-b"></figure>
+  <div class="photo dual"><figure data-slotbox><img src="img/ms-portrait2.webp" alt="미스 스트레인저 · 재건 시절 · 그레이스" class="zoomable" data-cap="미스 스트레인저 · 재건 시절 · 그레이스" data-slot="photo-b-grace"><figcaption>재건 시절 · 그레이스</figcaption></figure><figure data-slotbox><img src="img/ms-portrait.webp" alt="미스 스트레인저 · 재단 시절" class="zoomable" data-cap="미스 스트레인저 · 재단 시절" data-slot="photo-b"><figcaption>재단 시절</figcaption></figure></div>
   <h3 class="wh"><span class="tag">B</span><span>미스 스트레인저<small>Ms. Stranger · 「모스」</small></span></h3>
   <div class="chips"><span class="chip" style="--c:#a88e76"><i></i>HAIR</span><span class="chip" style="--c:#9488c8"><i></i>EYE</span><span class="chip" style="--c:#2c3fb0"><i></i>ETC</span></div>
   <dl class="info"><div><dt>성별</dt><dd>여성</dd></div><div><dt>직업</dt><dd>첩보원 · 전 재단 스파이</dd></div><div><dt>나이</dt><dd>미상</dd></div><div><dt>동물</dt><dd>나방</dd></div><div><dt>체형</dt><dd>178cm</dd></div></dl>

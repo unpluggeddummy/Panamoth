@@ -69,7 +69,7 @@ h2.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(
 </style>
 <nav class="nav" aria-label="메뉴"><div class="wrap">
   <b>Specimen .case<span>파나모스</span></b>
-  <div class="links"><a href="#sheet">페어 시트</a><a href="#pair">페어 서사</a><a href="#story">개인 서사</a><a href="#chrono">연표</a><a href="#arcana">마도술</a><a href="#refs">참고 자료</a></div>
+  <div class="links"><a href="#sheet">페어 시트</a><a href="#pair">페어 서사</a><a href="#story">개인 서사</a><a href="#chrono">연표</a><a href="#arcana">마도술</a></div>
 </div></nav>
 
 <header class="wrap hero">
@@ -327,22 +327,21 @@ td:nth-child(2){color:var(--sub)}
 .slotctl [hidden]{display:none}
 .cimg .slotctl{position:static;margin-top:8px;flex-wrap:wrap}
 .card .slotctl{bottom:auto;top:18px;left:18px}
+.txbar{position:fixed;right:16px;bottom:16px;z-index:8;display:flex;gap:8px}
+.txbar[hidden]{display:none}.txbar [hidden]{display:none}
+.txbar .t{background:var(--panel2);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.txbar .pri{background:var(--co);border-color:var(--co);color:#fff;font-weight:700}
+.txedit [contenteditable]{outline:1px dashed rgba(142,163,255,.45);outline-offset:3px;cursor:text}
+.txedit [contenteditable]:focus{outline:1.5px solid var(--cs);background:rgba(61,95,217,.08)}
+.toast{position:fixed;left:50%;bottom:22px;translate:-50% 0;z-index:9;margin:0;background:var(--panel2);border:1px solid var(--line);padding:10px 16px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
 footer{margin-top:72px;border-top:1px solid var(--line);padding:28px max(4vw,16px) 44px;text-align:center;color:var(--faint);font-size:13px;line-height:1.9}
 footer p{margin:0 0 6px}
 #edForm{margin-top:10px}#edForm input{font:inherit;font-size:16px;min-height:44px;background:var(--panel);border:1px solid var(--line);color:var(--ink);padding:0 12px;width:min(100%,320px)}
 </style>
-<section class="band" id="refs"><div class="wrap">
-  <p class="eb">Archive</p><h2 class="sec">참고 자료</h2>
-  <div class="drop" id="drop">
-    <p>이미지를 끌어다 놓거나, 복사한 이미지를 이 화면에서 붙여 넣거나(Ctrl/⌘+V), 파일을 고르세요.</p>
-    <div class="row">
-      <input type="text" id="capIn" placeholder="설명 (선택)" aria-label="올릴 이미지 설명">
-      <label>파일 고르기<input type="file" id="fileIn" accept="image/*" multiple></label>
-    </div>
-    <p class="status" id="status" role="status"></p>
-  </div>
-  <div class="gal" id="gal"><figure><button type="button" class="zoom" data-src="img/panamoth.webp" data-cap="파나모스 카드 그림"><img src="img/panamoth.webp" alt="파나모스 카드 그림" loading="lazy"></button><figcaption>파나모스 카드 그림</figcaption></figure><figure><button type="button" class="zoom" data-src="img/ilya-sheet.webp" data-cap="일리야 삼면도"><img src="img/ilya-sheet.webp" alt="일리야 삼면도" loading="lazy"></button><figcaption>일리야 삼면도</figcaption></figure><figure><button type="button" class="zoom" data-src="img/ilya-keyart.webp" data-cap="일리야 전신"><img src="img/ilya-keyart.webp" alt="일리야 전신" loading="lazy"></button><figcaption>일리야 전신</figcaption></figure><figure><button type="button" class="zoom" data-src="img/ilya-bust.webp" data-cap="일리야 상반신"><img src="img/ilya-bust.webp" alt="일리야 상반신" loading="lazy"></button><figcaption>일리야 상반신</figcaption></figure><figure><button type="button" class="zoom" data-src="img/ms-portrait2.webp" data-cap="미스 스트레인저 (통찰)"><img src="img/ms-portrait2.webp" alt="미스 스트레인저 (통찰)" loading="lazy"></button><figcaption>미스 스트레인저 (통찰)</figcaption></figure><figure><button type="button" class="zoom" data-src="img/ms-banner.webp" data-cap="미스 스트레인저 (3.7 캐릭터 소개)"><img src="img/ms-banner.webp" alt="미스 스트레인저 (3.7 캐릭터 소개)" loading="lazy"></button><figcaption>미스 스트레인저 (3.7 캐릭터 소개)</figcaption></figure></div>
-</div></section>
+
+<div class="txbar" id="txBar" hidden><button type="button" class="t" id="txBtn">글 고치기</button><button type="button" class="t pri" id="txSave" hidden>저장 (0)</button><button type="button" class="t" id="txCancel" hidden>취소</button></div>
+<p class="toast" id="toast" role="status"></p>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="크게 보기"><img alt=""><p></p></div>
 
 <footer>
@@ -370,8 +369,8 @@ footer p{margin:0 0 6px}
   // ── 저장: GitHub 저장소(unpluggeddummy/Panamoth)의 data.json 과 uploads/ 폴더 ──
   // 토큰은 이 브라우저 localStorage 에만 둔다. 세기말의 방랑자에서 연결한 토큰(r1999.github)이 있으면 그대로 쓴다.
   const OWNER='unpluggeddummy',REPO='Panamoth',BR='main';
-  const gal=document.getElementById('gal'),drop=document.getElementById('drop'),status=document.getElementById('status'),capIn=document.getElementById('capIn'),fileIn=document.getElementById('fileIn');
-  const say=t=>{status.textContent=t};
+  const gal=document.getElementById('gal'),drop=document.getElementById('drop'),capIn=document.getElementById('capIn'),fileIn=document.getElementById('fileIn');
+  const say=t=>{const s=document.getElementById('toast');s.textContent=t;s.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>s.classList.remove('on'),3500)};
   const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
   const token=()=>{const a=lsGet('panamoth.github');if(a&&a.token)return a.token;const b=lsGet('r1999.github');return b&&b.token||''};
   let data={slots:{},gallery:[]},sha=null;const local={};
@@ -398,6 +397,7 @@ footer p{margin:0 0 6px}
   function renderSlots(){slotEls.forEach(im=>{const p=data.slots&&data.slots[im.dataset.slot];const s=p&&srcOf(p);im.src=s||im.dataset.orig;const r=im.closest('[data-slotbox]')?.querySelector('.reset');if(r)r.hidden=!s})}
   const editing=()=>!!token();
   function renderUploads(){
+    if(!gal)return;
     gal.querySelectorAll('figure.up').forEach(f=>f.remove());
     (data.gallery||[]).forEach((r,idx)=>{
       const src=srcOf(String(r.src||''));if(!src)return;const cap=String(r.cap||'');
@@ -425,11 +425,11 @@ footer p{margin:0 0 6px}
     for(const f of imgs){say(`올리는 중… (${n+1}/${imgs.length})`);try{const p=await putFile(f);data.gallery=data.gallery||[];data.gallery.push({src:p,cap:capIn.value.trim(),at:Date.now()});await saveData('참고 자료 추가');n++}catch(e){say('올리지 못한 파일이 있어요. 토큰 권한을 확인해 주세요.')}}
     if(n){say(`${n}장 올렸어요. 다른 사람에게 보이기까지 1~2분 걸려요.`);capIn.value='';renderUploads()}
   }
-  fileIn.addEventListener('change',()=>{upload(fileIn.files);fileIn.value=''});
+  if(drop){fileIn.addEventListener('change',()=>{upload(fileIn.files);fileIn.value=''});
   ['dragenter','dragover'].forEach(t=>drop.addEventListener(t,ev=>{ev.preventDefault();drop.classList.add('over')}));
   ['dragleave','drop'].forEach(t=>drop.addEventListener(t,()=>drop.classList.remove('over')));
-  drop.addEventListener('drop',ev=>{ev.preventDefault();upload(ev.dataTransfer.files)});
-  document.addEventListener('paste',ev=>{if(!editing())return;const fs=[...((ev.clipboardData&&ev.clipboardData.files)||[])];if(fs.length){ev.preventDefault();upload(fs)}});
+  drop.addEventListener('drop',ev=>{ev.preventDefault();upload(ev.dataTransfer.files)});}
+  document.addEventListener('paste',ev=>{if(!editing()||!gal||document.body.classList.contains('txedit'))return;const fs=[...((ev.clipboardData&&ev.clipboardData.files)||[])];if(fs.length){ev.preventDefault();upload(fs)}});
   function addSlotControls(){
     slotEls.forEach(im=>{
       const box=im.closest('[data-slotbox]');if(!box||box.querySelector('.slotctl'))return;
@@ -448,9 +448,34 @@ footer p{margin:0 0 6px}
   const ed=document.getElementById('edit'),edForm=document.getElementById('edForm'),edTok=document.getElementById('edTok');
   ed.addEventListener('click',()=>{edForm.hidden=!edForm.hidden;if(!edForm.hidden)edTok.focus()});
   edForm.addEventListener('submit',ev=>{ev.preventDefault();const t=edTok.value.trim();try{t?localStorage.setItem('panamoth.github',JSON.stringify({token:t})):localStorage.removeItem('panamoth.github')}catch(e){}edTok.value='';edForm.hidden=true;start()});
+  // ── 글 고치기: 원래 글을 기준으로 바꾼 글을 data.json 의 text 에 저장 ──
+  const TX='.hero h1,.lead,.sub,.duo h3,.duo dd,.tags span,.strip b,.strip em,.hq,.wh,.info dd,.kw,.must,.bb li,.xo p,.say,.arr,.brief p,.brief li,.pair aside p,.prose p,.prose .dt,.chap summary span,.chap summary em,.cb p,.cb blockquote,.cb .note,tbody td,.cc h4,.cc li,.cn,.pn li,.small';
+  const txEls=[...document.querySelectorAll(TX)].filter(el=>!el.closest('.slotctl,footer,nav'));
+  const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return 't'+h.toString(36)};
+  txEls.forEach(el=>{el.dataset.k=hash(el.innerHTML.trim());el.dataset.o=el.innerHTML});
+  const clean=html=>{const d=document.createElement('div');d.innerHTML=html;
+    const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===1){walk(c);const t=c.tagName;if(t==='BR'||(t==='B'&&c.classList.contains('st'))||t==='SMALL'||t==='STRONG'||t==='EM'){[...c.attributes].forEach(a=>{if(!(t==='B'&&a.name==='class'))c.removeAttribute(a.name)})}else if(t==='DIV'||t==='P'){c.replaceWith(...c.childNodes,document.createElement('br'))}else c.replaceWith(...c.childNodes)}else if(c.nodeType!==3)c.remove()})};
+    walk(d);return d.innerHTML.replace(/(<br>)+$/,'').trim()};
+  function renderTexts(){const t=data.text||{};txEls.forEach(el=>{const v=t[el.dataset.k];el.innerHTML=v!=null?clean(v):el.dataset.o})}
+  const txBar=document.getElementById('txBar'),txBtn=document.getElementById('txBtn'),txSave=document.getElementById('txSave'),txCancel=document.getElementById('txCancel');
+  const dirty=new Map();
+  const setMode=on=>{document.body.classList.toggle('txedit',on);txEls.forEach(el=>{if(on)el.setAttribute('contenteditable','true');else el.removeAttribute('contenteditable')});txBtn.hidden=on;txSave.hidden=!on;txCancel.hidden=!on;txSave.textContent='저장 ('+dirty.size+')'};
+  txEls.forEach(el=>{el.addEventListener('input',()=>{dirty.set(el.dataset.k,el);txSave.textContent='저장 ('+dirty.size+')'});
+    el.addEventListener('click',ev=>{if(document.body.classList.contains('txedit')&&el.closest('summary'))ev.preventDefault()});
+    el.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.shiftKey&&!el.matches('.prose p,.cb p,.brief p')){ev.preventDefault();el.blur()}})});
+  txBtn.addEventListener('click',()=>{document.querySelectorAll('.chap').forEach(c=>c.open=true);setMode(true)});
+  txCancel.addEventListener('click',()=>{dirty.clear();renderTexts();setMode(false)});
+  txSave.addEventListener('click',async()=>{
+    if(!dirty.size){setMode(false);return}
+    data.text=data.text||{};
+    dirty.forEach((el,k)=>{const v=clean(el.innerHTML);if(v===clean(el.dataset.o))delete data.text[k];else data.text[k]=v});
+    txSave.textContent='저장 중…';
+    try{await saveData('글 수정');dirty.clear();renderTexts();setMode(false);say('저장했어요. 다른 사람에게 보이기까지 1~2분 걸려요.')}
+    catch(e){txSave.textContent='저장 ('+dirty.size+')';say('저장하지 못했어요. 토큰 권한을 확인해 주세요.')}
+  });
   async function start(){
-    await loadData();renderSlots();renderUploads();
-    if(editing()){drop.classList.add('on');addSlotControls();renderSlots();ed.textContent='편집 연결됨'}
+    await loadData();renderTexts();renderSlots();renderUploads();
+    if(editing()){if(drop)drop.classList.add('on');addSlotControls();renderSlots();ed.textContent='편집 연결됨';txBar.hidden=false}
   }
   start();
 }
